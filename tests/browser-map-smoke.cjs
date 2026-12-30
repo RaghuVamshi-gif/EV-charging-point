@@ -8,7 +8,7 @@ await p.getByRole('button',{name:'Try Demo',exact:true}).click();
 await p.getByRole('navigation',{name:'Explore Voltline'}).getByRole('button',{name:'Road map',exact:true}).click();
 await p.getByRole('heading',{name:'Charging Map',exact:true}).waitFor();
 await p.getByText('24 mapped candidates within 5 km',{exact:true}).waitFor();
-assert.ok(await p.locator('.leaflet-overlay-pane path').count()>2);
+await p.locator('.leaflet-overlay-pane path').nth(2).waitFor({state:'attached'});assert.ok(await p.locator('.leaflet-overlay-pane path').count()>2);
 await p.getByLabel('Choose a sample road route').selectOption('hyderabad');
 await p.getByText('Incomplete route coverage',{exact:true}).waitFor();
 await p.getByLabel('Choose a sample road route').selectOption('mysuru');

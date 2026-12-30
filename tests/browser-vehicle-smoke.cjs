@@ -8,12 +8,12 @@ await btn('Try Demo').click();await btn('Add a vehicle').click();await p.getByTe
 await p.getByLabel('Search electric vehicles').fill('Nexon');
 await p.getByText('2 battery variants',{exact:true}).waitFor();
 await btn('Select Tata Nexon EV · 45 kWh').click();
-assert.equal(await p.getByLabel('Battery capacity (kWh)',{exact:true}).inputValue(),'45');
+await p.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Vehicle name');assert.equal(await p.getByLabel('Battery capacity (kWh)',{exact:true}).inputValue(),'45');
 await btn('Save vehicle').click();
 await p.getByRole('heading',{name:'Tata Nexon EV · 45 kWh',exact:true}).waitFor();
 await nav('Trip Planner');assert.equal(await p.getByLabel('Battery capacity',{exact:true}).inputValue(),'45');
 await nav('Road map');await p.getByText(/45 kWh · 15 kWh/).waitFor();
-await nav('Dashboard');await p.getByRole('button',{name:'+ Add',exact:true}).click();await btn('Electric scooters').click();await p.getByLabel('Search electric vehicles').fill('450X');await btn('Select Ather 450X · 3.5 kWh').click();await btn('Save vehicle').click();
+await nav('Dashboard');await p.getByRole('button',{name:'+ Add',exact:true}).click();await btn('Electric scooters').click();await p.getByLabel('Search electric vehicles').fill('450X');await btn('Select Ather 450X · 3.5 kWh').click();await p.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Vehicle name');await btn('Save vehicle').click();
 await p.getByRole('heading',{name:'Ather 450X · 3.5 kWh',exact:true}).waitFor();
 await nav('Trip Planner');assert.equal(await p.getByLabel('Battery capacity',{exact:true}).inputValue(),'3.5');assert.equal(await p.getByLabel('Average charger power',{exact:true}).inputValue(),'0.9');assert.equal(await p.getByLabel('Trip distance',{exact:true}).inputValue(),'40');
 await nav('Road map');await p.getByRole('alert').waitFor();assert.match(await p.getByRole('alert').innerText(),/car routes/);

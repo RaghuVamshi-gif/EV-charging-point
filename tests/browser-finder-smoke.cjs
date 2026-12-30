@@ -10,8 +10,8 @@ await btn('Fill sample details').click();assert.equal(await p.getByLabel('Email 
 await p.getByText('Choose your electric vehicle',{exact:true}).waitFor();await btn('Skip for now').click();await btn('Use Demo Card').click();await p.getByRole('heading',{name:'Ready for the road?',exact:true}).waitFor();
 await p.getByRole('navigation',{name:'Explore Voltline'}).getByRole('button',{name:'Find chargers',exact:true}).click();await p.getByRole('heading',{name:'Mapped charging stations',exact:false}).waitFor();
 await p.getByLabel('Search mapped chargers').fill('BESCOM');await p.getByText('BESCOM',{exact:true}).first().waitFor();
-assert.ok(await p.locator('.leaflet-overlay-pane path').count()>0);
-await p.getByRole('button',{name:/^View station /}).first().click();assert.ok(await p.getByRole('link',{name:'Open in Google Maps',exact:true}).count()===1);
+await p.locator('.leaflet-overlay-pane path').first().waitFor({state:'attached'});assert.ok(await p.locator('.leaflet-overlay-pane path').count()>0);
+await p.getByRole('button',{name:/^View station /}).first().click();await p.getByRole('link',{name:'Open in Google Maps',exact:true}).waitFor();assert.ok(await p.getByRole('link',{name:'Open in Google Maps',exact:true}).count()===1);
 await btn('Reset filters').click();await p.getByLabel('Charger city').selectOption('hyderabad');
 await p.getByLabel('Search mapped chargers').fill('zzzz');await p.getByText('No mapped locations match these filters. Try a wider radius or reset.',{exact:true}).waitFor();
 await btn('Reset filters').click();await p.getByLabel('Charger city').selectOption('all');await p.getByText('67 found',{exact:true}).waitFor();
