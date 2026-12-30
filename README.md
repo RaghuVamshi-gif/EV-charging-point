@@ -1,7 +1,12 @@
+# Voltline | EV charging and trip planning
 
-  # EV Charging Mobile App
+**[Open live demo](https://voltline-ev.netlify.app/)** — guest mode, no live payments or charger availability guarantees.
 
-  This is a code bundle for EV Charging Mobile App. The original project is available at https://www.figma.com/design/YYq12DrRXAb5dyjVtLsEXi/EV-Charging-Mobile-App.
+React, TypeScript, Vite and optional Supabase authentication. Includes a 22-variant vehicle catalog, real mapped charging locations, a vehicle garage and route estimates. Station navigation opens Google Maps; mapped station data is sourced from OpenStreetMap.
+
+**Validation:** 32 automated model tests pass. Browser smoke-test instructions are below.
+
+This is a code bundle for EV Charging Mobile App. The original project is available at https://www.figma.com/design/YYq12DrRXAb5dyjVtLsEXi/EV-Charging-Mobile-App.
 
   ## Running the code
 
@@ -50,3 +55,4 @@ The application supports real Supabase email/password authentication and per-use
 ## Portfolio release features
 
 Route ranking compares fewest stops, estimated time and estimated cost on the selected route while maintaining reserve. Detour costs and times use user-entered average power and tariff, not live operator pricing. Monthly dashboard charts use recorded simulated sessions, not invented activity. In Find chargers, Refresh mapped stations requests public OpenStreetMap points within 25 km from the chosen city centre via Overpass, with a per-city cooldown; actual occupied/free ports are not provided. Account recovery uses Supabase resetPasswordForEmail and PASSWORD_RECOVERY handling; actual messages depend on SMTP and exact redirect URL settings. The mobile touch test covers dashboard edit scrolling, chart controls, city refresh and route priorities.
+
