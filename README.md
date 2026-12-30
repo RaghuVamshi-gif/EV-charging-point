@@ -1,10 +1,12 @@
 # Voltline | EV charging and trip planning
 
+[![Voltline CI](https://github.com/RaghuVamshi-gif/EV-charging-point/actions/workflows/ci.yml/badge.svg)](https://github.com/RaghuVamshi-gif/EV-charging-point/actions/workflows/ci.yml)
+
 **[Open live demo](https://voltline-ev.netlify.app/)** — guest mode, no live payments or charger availability guarantees.
 
 React, TypeScript, Vite and optional Supabase authentication. Includes a 22-variant vehicle catalog, real mapped charging locations, a vehicle garage and route estimates. Station navigation opens Google Maps; mapped station data is sourced from OpenStreetMap.
 
-**Validation:** 32 automated model tests pass. Browser smoke-test instructions are below.
+**Validation:** 32 automated model tests and seven browser smoke scripts. GitHub Actions checks the locked install, unit tests, production guest build and seven browser smoke scripts without connecting to a live Supabase project. Browser smoke-test instructions are below.
 
 This is a code bundle for EV Charging Mobile App. The original project is available at https://www.figma.com/design/YYq12DrRXAb5dyjVtLsEXi/EV-Charging-Mobile-App.
 
