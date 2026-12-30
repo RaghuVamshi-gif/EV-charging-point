@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {routeCandidates,planRoute} from "../src/app/routePlanner.mjs";
+import {defaults} from "../src/app/tripPlanner.mjs";
+const routes=JSON.parse(fs.readFileSync(new URL("../src/app/map-data/routes.json",import.meta.url),"utf8"));
+const data=JSON.parse(fs.readFileSync(new URL("../src/app/map-data/stations.json",import.meta.url),"utf8"));
+test("public route snapshots and station matches",()=>{assert.equal(routes.length,2);assert.ok(data.stations.length>0);for(const route of routes){const c=routeCandidates(route,data.stations);assert.ok(c.length>0);assert.ok(c.every(s=>s.km>=0&&s.km<=route.distance+0.001&&s.offset<=5));console.log(route.label,c.length,"mapped candidates",planRoute(route,c,defaults).complete?"covered":"incomplete coverage")}});
+test("chooses reachable charger and respects reserve",()=>{const route={distance:250};const c=[{id:"a",km:100,offset:1},{id:"b",km:200,offset:1}];const p=planRoute(route,c,defaults);assert.equal(p.complete,true);assert.equal(p.stops[0].id,"b");assert.ok(p.stops[0].arrive>=defaults.reserve-0.0001);assert.ok(p.arrival>=defaults.reserve-0.0001);assert.ok(p.cost>0)});
+test("no charger data never claims uncovered route is safe",()=>{const p=planRoute({distance:600},[],defaults);assert.equal(p.complete,false);assert.ok(p.reachableKm<600)});
+test("short trip needs no stops",()=>{const p=planRoute({distance:20},[],defaults);assert.equal(p.complete,true);assert.equal(p.stops.length,0)});
+test("invalid settings rejected",()=>assert.throws(()=>planRoute({distance:20},[],{...defaults,start:5})));

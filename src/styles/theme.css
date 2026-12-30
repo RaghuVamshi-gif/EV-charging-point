@@ -179,3 +179,9 @@
     line-height: 1.5;
   }
 }
+
+/* Interactive elements stay keyboard and touch accessible. */
+button:not(:disabled),a[href],select:not(:disabled),summary{cursor:pointer;touch-action:manipulation} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #34d399;outline-offset:3px} button:disabled{cursor:not-allowed} @media (pointer:coarse){button:not(.leaflet-control-zoom-in):not(.leaflet-control-zoom-out){min-height:36px}}
+
+/* Leave space for the free hosting badge; do not hide or disable its controls. */
+body:has(iframe#nl-badge-frame) .voltline-shell { --voltline-host-footer: 74px; min-height: calc(100dvh - var(--voltline-host-footer)); }
